@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Monitoreo y diagnóstico de consultas</title><style>:root{--a:#0e7490;--b:#1e3a8a}
+:root{--bg:#f6f7fb;--card:#fff;--ink:#14182b;--mut:#5b627a;--line:#e3e6f0;--soft:color-mix(in srgb,var(--a) 10%,var(--card))}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1020;--card:#171b31;--ink:#eef0fa;--mut:#a3aac6;--line:#272c4a}}
+:root[data-theme=dark]{--bg:#0d1020;--card:#171b31;--ink:#eef0fa;--mut:#a3aac6;--line:#272c4a}
+*{box-sizing:border-box}html{color-scheme:light dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+.hero{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border-radius:24px;padding:34px 28px;position:relative;overflow:hidden}
+.hero:after{content:attr(data-e);position:absolute;right:18px;bottom:-18px;font-size:150px;opacity:.18}
+.tag{display:inline-block;background:rgba(255,255,255,.2);padding:4px 12px;border-radius:99px;font-size:13px;font-weight:600;margin:0 6px 10px 0}
+h1{margin:6px 0 8px;font-size:clamp(26px,5vw,40px);line-height:1.15}.hero p{margin:0;max-width:640px;opacity:.92}
+.sec{margin-top:26px}h2{display:flex;align-items:center;gap:10px;font-size:21px;margin:0 0 12px}
+h2 i{font-style:normal;background:var(--a);color:#fff;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px;flex:none}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.c b{display:block;color:var(--a);margin-bottom:4px}.c small{color:var(--mut);display:block;font-size:14px}
+.big{font-size:30px;font-weight:800;color:var(--a);line-height:1.1}
+.ana{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--a);border-radius:16px;padding:16px 18px}
+.key{background:var(--soft);border:1px dashed var(--a);border-radius:16px;padding:14px 18px;margin-top:12px}
+.key strong{color:var(--a)}
+.fl{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.fl .c{flex:1 1 150px;position:relative;text-align:center}
+.fl .c:not(:last-child):after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--a);font-weight:800;z-index:2}
+@media(max-width:640px){.fl .c:not(:last-child):after{content:"↓";right:50%;top:auto;bottom:-16px;transform:translateX(50%)}.fl{gap:18px}}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}th{background:var(--a);color:#fff;text-align:left}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line)}tr:last-child td{border:0}td:first-child{font-weight:600}
+code{background:var(--soft);padding:1px 6px;border-radius:6px;font:13px ui-monospace,Consolas,monospace;word-break:break-word}
+.bad{color:#e5484d}.ok{color:#16a34a}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:34px}
+</style></head><body><div class="w"><header class="hero" data-e="🔍"><span class="tag">Tema 1</span><span class="tag">Lecciones 1.1 y 1.2</span><span class="tag">Razor</span><h1>Monitoreo y diagnóstico de consultas</h1><p>Monitorear es <b style="display:inline;color:inherit">observar y reunir evidencia</b> del motor antes de decidir qué optimizar. Monitorear no modifica la base.</p></header><section class="sec"><h2><i>1</i>¿Qué se vigila?</h2><div class="g"><div class="c"><b>Consultas</b><small>Qué se ejecuta</small></div><div class="c"><b>Duración</b><small>Cuánto tarda</small></div><div class="c"><b>CPU</b><small>Procesador consumido</small></div><div class="c"><b>Lecturas / escrituras</b><small>Carga sobre datos</small></div><div class="c"><b>Errores</b><small>Fallos del motor</small></div><div class="c"><b>Concurrencia</b><small>Uso simultáneo</small></div></div></section><section class="sec"><h2><i>2</i>Dos herramientas, dos épocas</h2><div class="two"><div class="c"><b>Lección 1.1 · SQL Server Profiler</b><small>Herramienta gráfica de <b style="display:inline;color:inherit">trazas</b>, heredada. Eventos: <code>SQL:BatchCompleted</code>, <code>RPC:Completed</code>, <code>SP:Completed</code>, <code>Exception</code>. Columnas: TextData, Duration, CPU, Reads, Writes, SPID. Filtro: <code>DatabaseName = GradosTitulos</code>.</small></div><div class="c"><b>Lección 1.2 · Extended Events</b><small>Captura ligera y configurable; reemplazo recomendado. Componentes: Session · Event · Action · Predicate · Target. Eventos: <code>sql_batch_completed</code>, <code>rpc_completed</code>, <code>error_reported</code>. Destino: <code>event_file</code> (.xel).</small></div></div><div class="tw"><table><tr><th>Aspecto</th><th>Profiler</th><th>Extended Events</th></tr><tr><td>Impacto en el servidor</td><td>Mayor</td><td>Menor</td></tr><tr><td>Estado</td><td>Heredado</td><td>Recomendado</td></tr><tr><td>Filtros</td><td>Básicos</td><td>Predicados precisos</td></tr><tr><td>Configuración</td><td>Gráfica</td><td>Gráfica o T-SQL</td></tr></table></div></section><section class="sec"><h2><i>3</i>Cómo leer los resultados</h2><div class="g"><div class="c"><div class="big">Duration</div><small>Tiempo en microsegundos. 1 000 000 = 1 segundo</small></div><div class="c"><div class="big">CPU</div><small>Tiempo de procesador consumido</small></div><div class="c"><div class="big">Reads</div><small>Lecturas lógicas de páginas; alto = lee de más</small></div></div><div class="key"><strong>Ojo:</strong> ningún valor aislado dice que una consulta es lenta. Una de 200 ms ejecutada 500 veces por minuto puede pesar más que una de 2 s ejecutada una vez.</div></section><section class="sec"><h2><i>4</i>Método de diagnóstico en 5 pasos</h2><div class="fl"><div class="c"><b>1. Delimitar</b><small>Base, aplicación y horario</small></div><div class="c"><b>2. Capturar</b><small>Solo los eventos necesarios</small></div><div class="c"><b>3. Ordenar</b><small>Por duración, CPU y lecturas</small></div><div class="c"><b>4. Contextualizar</b><small>Frecuencia de ejecución</small></div><div class="c"><b>5. Decidir</b><small>Recién entonces, optimizar</small></div></div></section><footer>Base de Datos II · Tema 1 · Monitoreo · base de práctica GradosTitulos</footer></div></body></html>
