@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Infografía · Instalación de MongoDB</title><style>
+*{box-sizing:border-box}body{margin:0;background:#7fdcf2;font:16px/1.4 "Trebuchet MS","Segoe UI",Arial,sans-serif;color:#16324f}
+.p{width:1080px;margin:0 auto;padding:0 40px 40px;background:linear-gradient(180deg,#7fdcf2 0,#b8ecd0 700px,#d9f3c4 100%);position:relative;overflow:hidden}
+.p:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 8%,#fff5 0 110px,transparent 111px),radial-gradient(circle at 92% 30%,#fff4 0 170px,transparent 171px),repeating-linear-gradient(60deg,#ffffff14 0 2px,transparent 2px 70px)}
+.p>*{position:relative}
+.ball{border-radius:50%;border:4px solid #222;background:linear-gradient(#ee3b3b 0 46%,#222 46% 54%,#fff 54%);position:relative;flex:none;box-shadow:0 3px 8px #0003}.ball:after{content:"";position:absolute;left:50%;top:50%;width:34%;height:34%;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:3px solid #222}
+.hd{text-align:center;padding:44px 0 22px}.hd .ball{width:96px;height:96px;margin:0 auto 14px;border-width:6px}
+.uni{font-weight:800;letter-spacing:.1em;color:#0b3d78;font-size:15px}
+h1{margin:8px 0;font-size:62px;line-height:1.02;color:#fff;font-weight:900;text-shadow:0 4px 0 #1e6fd9,0 8px 18px #0b3d7866}
+.sub{font-weight:800;color:#0b3d78;font-size:19px}
+.chips{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}.chip{background:#fff;border-radius:99px;padding:7px 18px;font-weight:800;font-size:14px;box-shadow:0 4px 12px #0b3d7833;border-bottom:4px solid #ffcb05}
+h2{margin:34px 0 16px;text-align:center;font-size:28px;font-weight:900;color:#0b3d78;letter-spacing:.04em}h2 span{background:#ee3b3b;color:#fff;padding:3px 14px;border-radius:12px;margin-right:6px}
+.route{position:relative;padding:6px 0}.route:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:0;border-left:8px dotted #fff;transform:translateX(-4px);filter:drop-shadow(0 2px 2px #0b3d7844)}
+.stop{display:flex;align-items:center;margin:0 0 20px;position:relative}.stop:nth-child(even){flex-direction:row-reverse}
+.card{width:452px;background:#fff;border-radius:24px;padding:16px 20px 18px;box-shadow:0 8px 22px #0b3d7830;border-top:8px solid #1e6fd9}.stop:nth-child(2n) .card{border-top-color:#00c2b3}.stop:nth-child(3n) .card{border-top-color:#ffcb05}
+.card h3{margin:0 0 4px;font-size:22px;color:#0b3d78;font-weight:900}.card small{color:#5a7da0;font-weight:800;letter-spacing:.08em;font-size:12px}
+.card ul{margin:8px 0 0;padding:0;list-style:none}.card li{padding:3px 0 3px 22px;position:relative;font-size:15px}.card li:before{content:"";position:absolute;left:0;top:9px;width:11px;height:11px;border-radius:50%;background:#2ee6a6;border:2px solid #047a53}
+code{font-family:Consolas,"Courier New",monospace;background:#e3eefc;padding:1px 7px;border-radius:7px;font-size:14px;color:#0b3d78}
+.node{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:70px;height:70px;display:grid;place-items:center;font-weight:900;font-size:26px;color:#222;border-radius:50%;border:5px solid #222;background:radial-gradient(circle,#fff 0 20px,transparent 21px),linear-gradient(#ff6b6b 0 42%,#222 42% 58%,#fff 58%);box-shadow:0 4px 10px #0004}
+.arch{display:flex;align-items:stretch;justify-content:center;gap:0;background:#fff;border-radius:26px;padding:22px;box-shadow:0 8px 22px #0b3d7830}
+.box{flex:1;text-align:center;padding:14px 8px;border-radius:18px;color:#fff;font-weight:900;font-size:18px;display:flex;flex-direction:column;justify-content:center;gap:4px}.box small{font-weight:700;font-size:12px;opacity:.92}
+.ar{width:46px;display:grid;place-items:center;font-size:30px;font-weight:900;color:#1e6fd9}
+.col{display:flex;flex-direction:column;gap:10px;flex:1.1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat{background:#fff;border-radius:22px;padding:16px 8px;text-align:center;box-shadow:0 6px 16px #0b3d7828;border-bottom:7px solid #ffcb05}.stat b{display:block;font-size:30px;color:#1e6fd9;font-weight:900}.stat span{font-size:13px;font-weight:800;color:#5a7da0;letter-spacing:.06em}
+.med{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}.m{text-align:center;background:#fffbe8;border:3px solid #ffcb05;border-radius:18px;padding:12px 4px;font-size:12.5px;font-weight:800;line-height:1.15}.m i{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 6px;border-radius:50%;font-style:normal;font-size:24px;color:#fff;background:radial-gradient(circle at 30% 30%,#ffe36b,#f2a100);border:3px solid #fff;box-shadow:0 2px 6px #0003}.m.no{background:#eef5fb;border-color:#b9d6f2}.m.no i{background:#aab8c6}
+.xp{height:20px;border-radius:99px;background:#d9e6f2;border:3px solid #b9cde0;overflow:hidden;margin:0 0 14px}.xp i{display:block;width:86%;height:100%;background:linear-gradient(90deg,#2ee6a6,#00c2b3)}
+.al{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.a{background:#fff;border-radius:22px;padding:16px;box-shadow:0 6px 16px #0b3d7828;border-left:8px solid #ee3b3b;font-size:14px}.a b{display:block;color:#c42a2a;font-size:16px;margin-bottom:4px}
+.ft{text-align:center;margin-top:30px;font-weight:800;color:#0b3d78;font-size:15px}.ft .ball{width:34px;height:34px;margin:0 auto 8px;border-width:3px}
+</style></head><body><div class="p">
+<div class="hd"><div class="ball"></div><div class="uni">UNIVERSIDAD PERUANA LOS ANDES · BASE DE DATOS II</div><h1>MISIÓN: INSTALAR<br>MONGODB</h1><div class="sub">Tu entorno NoSQL listo en 6 paradas · Semana 16</div>
+<div class="chips"><span class="chip">Entrenador: Michael Ramos</span><span class="chip">Nivel: Semana 16</span><span class="chip">12/12/2026</span></div></div>
+
+<h2><span>RUTA</span>6 PARADAS DE LA MISIÓN</h2>
+<div class="route">
+<div class="stop"><div class="card"><small>PARADA 1 · EL MOTOR</small><h3>MongoDB Community Server</h3><ul><li>Paquete <b>msi</b> para Windows x64</li><li>Instalación <b>Complete</b> (incluye Compass)</li><li>Corre como servicio en el puerto <code>27017</code></li><li>Verifica en <code>services.msc</code>: En ejecución</li></ul></div><div class="node">1</div></div>
+<div class="stop"><div class="card"><small>PARADA 2 · LAS HERRAMIENTAS</small><h3>mongosh + Compass</h3><ul><li><code>mongosh --version</code> y prompt <code>test&gt;</code></li><li>Compass conecta a <code>mongodb://localhost:27017</code></li><li>Bases iniciales: admin, config y local</li></ul></div><div class="node">2</div></div>
+<div class="stop"><div class="card"><small>PARADA 3 · TU BASE</small><h3>Base GradosTitulos</h3><ul><li><code>use GradosTitulos</code></li><li><code>db.personas.insertOne({…})</code></li><li>Se crea <b>al insertar</b> el primer documento</li></ul></div><div class="node">3</div></div>
+<div class="stop"><div class="card"><small>PARADA 4 · EL MOTOR JS</small><h3>Node.js LTS + npm</h3><ul><li>Descarga la versión marcada <b>LTS</b></li><li>Deja marcado <b>Add to PATH</b></li><li><code>node -v</code> → v26.15.0 · <code>npm -v</code> → 11.21.3</li></ul></div><div class="node">4</div></div>
+<div class="stop"><div class="card"><small>PARADA 5 · EL PROBADOR</small><h3>Postman</h3><ul><li>Descarga el instalador de Windows</li><li>Cuenta gratis y workspace personal</li><li>Probará los servicios REST: GET, POST, PUT, PATCH y DELETE</li></ul></div><div class="node">5</div></div>
+<div class="stop"><div class="card"><small>PARADA 6 · EL BACKEND</small><h3>Proyecto inventario-equipos</h3><ul><li><code>npm init -y</code></li><li><code>npm install express mongoose dotenv</code></li><li><code>npm install --save-dev nodemon</code></li><li><code>node conexion.js</code> → <b>Conectado a MongoDB</b></li></ul></div><div class="node">6</div></div>
+</div>
+
+<h2><span>MAPA</span>CÓMO SE CONECTA TODO</h2>
+<div class="arch"><div class="box" style="background:#ee6a2a">Postman<small>prueba la API</small></div><div class="ar">→</div><div class="box" style="background:#1e6fd9">Express.js<small>Node.js · servicios REST</small></div><div class="ar">→</div><div class="box" style="background:#00a99d">Mongoose<small>esquemas y validación</small></div><div class="ar">→</div><div class="box" style="background:#2c9a3f">MongoDB<small>puerto 27017</small></div><div class="ar">←</div><div class="col"><div class="box" style="background:#7b4fd6;padding:10px 6px">Compass<small>interfaz gráfica</small></div><div class="box" style="background:#d6477f;padding:10px 6px">mongosh<small>consola</small></div></div></div>
+
+<h2><span>STATS</span>TU EQUIPO INSTALADO</h2>
+<div class="stats"><div class="stat"><b>26.15.0</b><span>NODE.JS LTS</span></div><div class="stat"><b>11.21.3</b><span>NPM</span></div><div class="stat"><b>9.0.9</b><span>MONGODB SERVER</span></div><div class="stat"><b>2.14.4</b><span>MONGOSH</span></div></div>
+
+<h2><span>MEDALLAS</span>6 DE 7 OBTENIDAS</h2>
+<div class="xp"><i></i></div>
+<div class="med"><div class="m"><i>✔</i>Servicio MongoDB</div><div class="m"><i>✔</i>mongosh</div><div class="m"><i>✔</i>Compass</div><div class="m"><i>✔</i>Node.js y npm</div><div class="m"><i>✔</i>Express y Mongoose</div><div class="m"><i>✔</i>Conexión Node–Mongo</div><div class="m no"><i>?</i>Postman (pendiente)</div></div>
+
+<h2><span>ALERTA</span>POKÉMON SALVAJES (ERRORES)</h2>
+<div class="al"><div class="a"><b>ECONNREFUSED 27017</b>El servicio está detenido. Ejecuta <code>net start MongoDB</code> o inícialo en services.msc.</div><div class="a"><b>npm bloqueado en PowerShell</b>Ejecuta una vez <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> o usa CMD.</div><div class="a"><b>ECONNREFUSED ::1</b>localhost resuelve a IPv6. Usa <code>127.0.0.1</code> en la cadena de conexión.</div></div>
+
+<div class="ft"><div class="ball"></div>Ramos Zamora Michael Deyvis · Mg. Ing. Raúl Fernández Bejarano · UPLA</div>
+</div></body></html>
